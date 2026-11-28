@@ -1,0 +1,596 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Match &amp; Board — GrandSquare</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7c6f06684cf0fa86===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D97706',
+        'on-accent': '#2A2A2A',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'board-light': '#EAEFF5',
+        'board-dark': '#526A94',
+        'board-highlight': '#FEF08A',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#CAD3FF',
+        'light-secondary': '#904D00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FE932C',
+        'light-on-secondary-container': '#663500',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A73400',
+        'light-on-tertiary-container': '#FFC9B7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F9FC',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F7F9FC',
+        'light-surface-dim': '#D8DADD',
+        'light-surface-bright': '#F7F9FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F7',
+        'light-surface-container': '#ECEEF1',
+        'light-surface-container-high': '#E6E8EB',
+        'light-surface-container-highest': '#E0E3E6',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EFF1F4',
+        'light-inverse-primary': '#B7C4FF',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#CAD3FF',
+        'dark-secondary': '#FFB77D',
+        'dark-on-secondary': '#4D2600',
+        'dark-secondary-container': '#D97707',
+        'dark-on-secondary-container': '#3C1C00',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFC9B7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101416',
+        'dark-on-background': '#E0E3E6',
+        'dark-surface': '#101416',
+        'dark-surface-dim': '#101416',
+        'dark-surface-bright': '#363A3C',
+        'dark-surface-container-lowest': '#0B0F11',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#272A2D',
+        'dark-surface-container-highest': '#323538',
+        'dark-on-surface': '#E0E3E6',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E0E3E6',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#2151DA',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Geist"', 'sans-serif'],
+        'headline': ['"Geist"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Outfit"', 'sans-serif'],
+        'label': ['"Outfit"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&amp;family=Outfit:wght@400;500;600&amp;family=Geist+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .chess-piece {
+      width: 78%;
+      height: 78%;
+      pointer-events: none;
+      user-select: none;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex bg-light-surface text-light-on-surface">
+
+    <!-- Left Navigation Rail -->
+    <aside class="w-56 shrink-0 bg-light-surface-container-lowest border-r border-light-outline-variant p-gutter-md flex flex-col justify-between min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Brand Mark -->
+        <a href="#home" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary text-light-on-primary">
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true">
+              <path d="M19 22H5v-2h14v2M17 18H7l1.5-5.5L6 10l2-5 3 2 1-3 1 3 3-2 2 5-2.5 2.5L17 18z"></path>
+            </svg>
+          </span>
+          <span class="font-headline text-title-lg text-light-on-surface tracking-tight" data-design-text-token="title-lg">GrandSquare</span>
+        </a>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary navigation" class="flex flex-col gap-gutter-xs">
+          <a href="#play" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-light-surface-variant text-light-primary font-body text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">swords</span>
+            <span data-design-text-token="label-lg">Play</span>
+          </a>
+          <a href="#puzzles" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">extension</span>
+            <span data-design-text-token="label-lg">Puzzles</span>
+          </a>
+          <a href="#learn" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+            <span data-design-text-token="label-lg">Learn</span>
+          </a>
+          <a href="#watch" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">live_tv</span>
+            <span data-design-text-token="label-lg">Watch</span>
+          </a>
+          <a href="#analysis" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">query_stats</span>
+            <span data-design-text-token="label-lg">Analysis</span>
+          </a>
+          <a href="#social" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg">Social</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom User Profile & Settings -->
+      <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+        <div class="flex items-center gap-gutter-sm px-gutter-xs py-gutter-xs">
+          <div class="relative shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBJ5SmqQpU5JjEvLBkJU_ugAM0Vb9ehn0MzE2feFppsEUuEVmtuetYJyuZ7ie3QXVdKdKNov2KozIzLoq9Ol73KbB8B8qEsqKb7olNIAptfJrg5ThybmDQuwx7mVomz5bck1Cwf_KlNIeq2oduyLN-qJeS2f-ikFIgfPwrMJMz3MA_47HC8ZsvHjT_EQWILNLA6lpcyOagsA1AG1H1dnYw-ur75OdZC_YgBOjVqksHEalsttuBA5i3FFJ0A2w" alt="Elena Vance" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant" data-stitch-original-src="06fa506e53ae6d00===../../images/avatar_player_white.jpg">
+            <!-- COMPONENT: badge-dot -->
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Player online" class="absolute bottom-0 right-0 inline-block w-2.5 h-2.5 rounded-full bg-success ring-2 ring-light-surface-container-lowest"></span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="font-headline text-label-lg text-light-on-surface truncate" data-design-text-token="label-lg">Elena Vance</p>
+            <p class="font-mono text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">1,842 Blitz</p>
+          </div>
+        </div>
+        <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-md">Settings</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Match Arena -->
+    <main class="flex-1 p-gutter-lg flex items-center justify-center">
+      <div class="w-full max-w-[1000px] grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_360px] gap-gutter-lg items-start">
+
+        <!-- Left Column: Opponent Bar + 8x8 Board + Player Bar -->
+        <section aria-label="Chessboard arena" class="flex flex-col gap-gutter-sm w-full max-w-[580px] mx-auto">
+
+          <!-- Opponent Bar (Black) -->
+          <div class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <div class="relative shrink-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAfbHEW-5OjW9aDXMb6aAq3hUnEnuvRdUYDomgPGavWMFL5t4WSZA5Lv9OpNOCjWLo5mAqFjQ7ixeeKA5v-Q6PFxreJH5jhFVYUd-lROQn6vZwQFZogIewxZV5q_PoPa88xC1CYCvnc48OPjoY-JKGC6EyVOILs3FHNJjlSVwPSL6fdVM1WTt8kqhihcNSO07_Q53fbwR42H1AURRhkGbTqmWoHbpnzA4k3YcGtiF0a6Wgox2QUTSlWv8Xlecs" alt="Marcus Chen" class="w-10 h-10 rounded object-cover border border-light-outline-variant" data-stitch-original-src="a987af668983629b===../../images/avatar_player_black.jpg">
+                <span class="absolute -bottom-0.5 -right-0.5 inline-block w-2.5 h-2.5 rounded-full bg-success ring-2 ring-light-surface-container-lowest" aria-hidden="true"></span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="font-headline text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Marcus Chen</span>
+                  <span class="font-mono text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">(1,856)</span>
+                  <span class="px-1.5 py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant font-mono text-label-sm" data-design-text-token="label-sm">CA</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+                  <span class="font-body text-label-sm" data-design-text-token="label-sm">Captured: ♙ ♙ ♘</span>
+                  <span class="font-mono text-label-sm text-light-on-surface tabular-nums" data-design-text-token="label-sm">+1</span>
+                </div>
+              </div>
+            </div>
+            <div class="px-gutter-md py-gutter-xs rounded bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant font-mono text-mono-lg tabular-nums" data-design-text-token="mono-lg">
+              01:48.4
+            </div>
+          </div>
+
+          <!-- 8x8 Chessboard -->
+          <div class="rounded-md bg-light-surface-container-lowest p-gutter-xs border border-light-outline-variant shadow-sm">
+            <div id="chessboard" role="grid" aria-label="Chessboard" class="grid grid-cols-8 aspect-square w-full rounded overflow-hidden select-none">
+              <!-- Squares populated cleanly by script for exact 8x8 coordinates and crisp Staunton SVG pieces -->
+            </div>
+          </div>
+
+          <!-- Player Bar (White — Active Turn) -->
+          <div class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-primary">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <div class="relative shrink-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBJ5SmqQpU5JjEvLBkJU_ugAM0Vb9ehn0MzE2feFppsEUuEVmtuetYJyuZ7ie3QXVdKdKNov2KozIzLoq9Ol73KbB8B8qEsqKb7olNIAptfJrg5ThybmDQuwx7mVomz5bck1Cwf_KlNIeq2oduyLN-qJeS2f-ikFIgfPwrMJMz3MA_47HC8ZsvHjT_EQWILNLA6lpcyOagsA1AG1H1dnYw-ur75OdZC_YgBOjVqksHEalsttuBA5i3FFJ0A2w" alt="Elena Vance" class="w-10 h-10 rounded object-cover border border-light-outline-variant" data-stitch-original-src="06fa506e53ae6d00===../../images/avatar_player_white.jpg">
+                <span class="absolute -bottom-0.5 -right-0.5 inline-block w-2.5 h-2.5 rounded-full bg-success ring-2 ring-light-surface-container-lowest" aria-hidden="true"></span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="font-headline text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Elena Vance</span>
+                  <span class="font-mono text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">(1,842)</span>
+                  <span class="px-1.5 py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant font-mono text-label-sm" data-design-text-token="label-sm">US</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+                  <span class="font-body text-label-sm" data-design-text-token="label-sm">Captured: ♟ ♝</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-body text-label-sm text-light-primary" data-design-text-token="label-sm">Your turn</span>
+              <div id="white-clock" class="px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-mono text-mono-lg tabular-nums" data-design-text-token="mono-lg">
+                02:14.6
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Column: Match Inspector & Controls -->
+        <aside aria-label="Match inspector" class="w-full">
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col overflow-hidden">
+            <!-- Match Header -->
+            <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <div class="flex items-center gap-gutter-sm">
+                  <!-- COMPONENT: badge-status -->
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant font-body text-label-sm">
+                    <span data-design-text-token="label-sm">3|2 Blitz</span>
+                  </span>
+                  <span class="font-body text-label-sm text-light-secondary" data-design-text-token="label-sm">Rated</span>
+                </div>
+                <h1 class="font-headline text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Queen&#39;s Gambit Declined</h1>
+              </div>
+
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <!-- COMPONENT: button-icon -->
+                <button id="flip-board-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Flip board" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">swap_vert</span>
+                </button>
+                <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle sound" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">volume_up</span>
+                </button>
+              </div>
+            </header>
+
+            <!-- Inspector Tabs -->
+            <div class="px-gutter-lg pt-gutter-md">
+              <!-- COMPONENT: tabs-horizontal -->
+              <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+                <div role="tablist" aria-label="Match inspector sections" class="grid grid-cols-3 gap-gutter-xs p-gutter-xs rounded bg-light-surface-container border border-light-outline-variant">
+                  <button role="tab" id="tab-moves" aria-selected="true" aria-controls="panel-moves" tabindex="0" class="inspector-tab px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <span data-design-text-token="label-lg">Moves</span>
+                  </button>
+                  <button role="tab" id="tab-chat" aria-selected="false" aria-controls="panel-chat" tabindex="-1" class="inspector-tab px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant font-body text-label-lg transition-colors duration-state-change hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <span data-design-text-token="label-lg">Chat</span>
+                  </button>
+                  <button role="tab" id="tab-info" aria-selected="false" aria-controls="panel-info" tabindex="-1" class="inspector-tab px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant font-body text-label-lg transition-colors duration-state-change hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <span data-design-text-token="label-lg">Info</span>
+                  </button>
+                </div>
+
+                <!-- Moves Panel -->
+                <div role="tabpanel" id="panel-moves" aria-labelledby="tab-moves" tabindex="0" class="py-gutter-md">
+                  <div class="max-h-[300px] overflow-y-auto rounded border border-light-outline-variant">
+                    <table class="w-full text-left border-collapse font-mono text-mono-md tabular-nums">
+                      <thead class="bg-light-surface-container text-light-on-surface-variant text-label-sm font-body border-b border-light-outline-variant">
+                        <tr>
+                          <th class="py-gutter-xs px-gutter-sm w-10">#</th>
+                          <th class="py-gutter-xs px-gutter-sm">White</th>
+                          <th class="py-gutter-xs px-gutter-sm">Black</th>
+                        </tr>
+                      </thead>
+                      <tbody id="move-list-body">
+                        <tr class="bg-light-surface-container-lowest">
+                          <td class="py-1.5 px-gutter-sm text-light-on-surface-variant">18.</td>
+                          <td class="py-1.5 px-gutter-sm">Bxf6</td>
+                          <td class="py-1.5 px-gutter-sm">Bxf6</td>
+                        </tr>
+                        <tr class="bg-light-surface-container-low">
+                          <td class="py-1.5 px-gutter-sm text-light-on-surface-variant">19.</td>
+                          <td class="py-1.5 px-gutter-sm">Ne4</td>
+                          <td class="py-1.5 px-gutter-sm">Be7</td>
+                        </tr>
+                        <tr class="bg-light-surface-container-lowest">
+                          <td class="py-1.5 px-gutter-sm text-light-on-surface-variant">20.</td>
+                          <td class="py-1.5 px-gutter-sm">Qc2</td>
+                          <td class="py-1.5 px-gutter-sm">Qb6</td>
+                        </tr>
+                        <tr class="bg-light-surface-container-low">
+                          <td class="py-1.5 px-gutter-sm text-light-on-surface-variant">21.</td>
+                          <td class="py-1.5 px-gutter-sm">Rfd1</td>
+                          <td class="py-1.5 px-gutter-sm">Rfd8</td>
+                        </tr>
+                        <tr class="bg-light-surface-container-lowest">
+                          <td class="py-1.5 px-gutter-sm text-light-on-surface-variant">22.</td>
+                          <td class="py-1.5 px-gutter-sm">a3</td>
+                          <td class="py-1.5 px-gutter-sm">a5</td>
+                        </tr>
+                        <tr class="bg-light-surface-container-low">
+                          <td class="py-1.5 px-gutter-sm text-light-on-surface-variant">23.</td>
+                          <td class="py-1.5 px-gutter-sm">c5</td>
+                          <td class="py-1.5 px-gutter-sm bg-board-highlight/60 font-bold text-light-on-surface">Qc7</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <!-- Move Navigation Controls -->
+                  <div class="grid grid-cols-4 gap-gutter-xs mt-gutter-sm">
+                    <button type="button" aria-label="First move" class="flex items-center justify-center py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">first_page</span>
+                    </button>
+                    <button type="button" aria-label="Previous move" class="flex items-center justify-center py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+                    </button>
+                    <button type="button" aria-label="Next move" class="flex items-center justify-center py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+                    </button>
+                    <button type="button" aria-label="Latest move" class="flex items-center justify-center py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">last_page</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Chat Panel (hidden by default) -->
+                <div role="tabpanel" id="panel-chat" aria-labelledby="tab-chat" tabindex="0" hidden class="py-gutter-md flex flex-col gap-gutter-sm">
+                  <div class="h-[240px] overflow-y-auto rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-sm flex flex-col gap-gutter-xs">
+                    <p class="font-body text-body-md text-light-on-surface-variant"><strong class="text-light-on-surface">Marcus Chen:</strong> Good luck, have fun!</p>
+                    <p class="font-body text-body-md text-light-on-surface-variant"><strong class="text-light-primary">Elena Vance:</strong> You too, sharp c5 push coming up.</p>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs">
+                    <input type="text" placeholder="Send a message..." aria-label="Match chat message" class="flex-1 rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-xs font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                    <button type="button" class="px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                      <span data-design-text-token="label-lg">Send</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Info Panel (hidden by default) -->
+                <div role="tabpanel" id="panel-info" aria-labelledby="tab-info" tabindex="0" hidden class="py-gutter-md flex flex-col gap-gutter-sm">
+                  <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-sm">
+                    <div class="flex items-center justify-between">
+                      <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Opening</span>
+                      <span class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">ECO D37 · Orthodox</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                      <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Time control</span>
+                      <span class="font-mono text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">3 min + 2 sec</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                      <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Rating stakes</span>
+                      <span class="font-mono text-label-md text-success tabular-nums" data-design-text-token="label-md">+8 / 0 / -8</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Match Actions Footer -->
+            <footer class="px-gutter-lg pb-gutter-lg pt-gutter-sm flex flex-col gap-gutter-sm border-t border-light-outline-variant bg-light-surface-container-low">
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <!-- COMPONENT: button-secondary -->
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-[0.98]">
+                  <span data-design-text-token="label-lg">Offer draw</span>
+                </button>
+
+                <!-- COMPONENT: button-destructive -->
+                <button data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-error-container text-light-on-error-container font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-error hover:text-light-on-error focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-error active:scale-[0.98]">
+                  <span data-design-text-token="label-lg">Resign</span>
+                </button>
+              </div>
+
+              <!-- COMPONENT: button-with-icon -->
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-primary text-light-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:scale-[0.98]">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span>
+                <span data-design-text-token="label-lg">New 3|2 match</span>
+              </button>
+            </footer>
+          </article>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const piecePaths = {
+        P: '<path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z"/>',
+        R: '<g stroke-linecap="butt"><path d="M9 39h27v-3H9v3zM12 36v-4h21v4H12zM11 14V9h4v2h5V9h5v2h5V9h4v5"/><path d="M34 14l-3 3H14l-3-3"/><path d="M31 17v12.5H14V17"/><path d="M31 29.5l1.5 2.5h-20l1.5-2.5"/><path d="M11 14h23" fill="none"/></g>',
+        N: '<g><path d="M22 10c10.5 1 16.5 8 16 29H15c0-9 10-6.5 8-21"/><path d="M24 18c.38 2.91-5.55 7.37-8 9-3 2-2.82 4.34-5 4-1.042-.94 1.41-3.04 0-3-1 0 .19 1.23-1 2-1 0-4.003 1-4-4 0-2 6-12 6-12s1.89-1.9 2-3.5c-.73-.994-.5-2-.5-3 1-1 3 2.5 3 2.5h2s.78-1.992 2.5-3c1 0 1 3 1 3"/></g>',
+        B: '<g><path d="M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.354.49-2.323.47-3-.5 1.354-1.94 3-2 3-2z"/><path d="M15 32c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2z"/><circle cx="22.5" cy="8" r="2.5"/></g>',
+        Q: '<g><circle cx="6" cy="12" r="2.5"/><circle cx="14" cy="9" r="2.5"/><circle cx="22.5" cy="8" r="2.5"/><circle cx="31" cy="9" r="2.5"/><circle cx="39" cy="12" r="2.5"/><path d="M9 26c8.5-1.5 21-1.5 27 0l2-12-7 11V11l-5.5 13.5-3-15-3 15-5.5-14V25L7 14l2 12z"/><path d="M9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z"/></g>',
+        K: '<g><path d="M22.5 11.63V6M20 8h5" fill="none"/><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5"/><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z"/></g>'
+      };
+
+      // Mid-game Queen's Gambit Declined position after 23... Qc7
+      const initialBoard = [
+        ['r', '', '', 'r', '', '', 'k', ''],
+        ['', 'p', 'q', '', 'b', 'p', 'p', 'p'],
+        ['', '', 'n', '', 'p', '', '', ''],
+        ['p', '', 'P', 'p', '', '', '', ''],
+        ['', '', '', 'P', 'N', '', '', ''],
+        ['P', '', 'N', '', '', 'P', '', ''],
+        ['', 'P', 'Q', '', '', '', 'P', 'P'],
+        ['', '', 'R', 'R', '', '', 'K', '']
+      ];
+
+      let boardState = initialBoard.map(row => row.slice());
+      let selected = null;
+      let flipped = false;
+
+      const boardEl = document.getElementById('chessboard');
+      const files = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
+
+      function renderPieceSvg(code) {
+        if (!code) return '';
+        const isWhite = code === code.toUpperCase();
+        const type = code.toUpperCase();
+        const fill = isWhite ? '#FFFFFF' : '#191C1E';
+        const stroke = isWhite ? '#191C1E' : '#191C1E';
+        const innerStroke = isWhite ? '#191C1E' : '#E0E3E6';
+        return `<svg viewBox="0 0 45 45" class="chess-piece" fill="${fill}" stroke="${stroke}" stroke-width="1.6" stroke-linejoin="round" style="filter: drop-shadow(0 1px 1px rgba(0,0,0,0.18));">${piecePaths[type]}</svg>`;
+      }
+
+      function renderBoard() {
+        boardEl.innerHTML = '';
+        for (let r = 0; r < 8; r++) {
+          for (let c = 0; c < 8; c++) {
+            const rowIdx = flipped ? 7 - r : r;
+            const colIdx = flipped ? 7 - c : c;
+            const isLight = (rowIdx + colIdx) % 2 === 0;
+            const isLastMove = (rowIdx === 1 && colIdx === 2) || (rowIdx === 3 && colIdx === 2);
+            const isSelected = selected && selected.r === rowIdx && selected.c === colIdx;
+
+            const sq = document.createElement('button');
+            sq.type = 'button';
+            sq.setAttribute('role', 'gridcell');
+            sq.setAttribute('aria-label', `${files[colIdx]}${8 - rowIdx}`);
+            let bgClass = isLight ? 'bg-board-light' : 'bg-board-dark';
+            if (isLastMove) bgClass = 'bg-board-highlight';
+            if (isSelected) bgClass = 'bg-light-primary/40';
+
+            sq.className = `relative flex items-center justify-center aspect-square w-full ${bgClass} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-primary`;
+
+            const coordColor = (isLight || isLastMove) ? 'text-light-on-surface' : 'text-light-surface-container-lowest';
+
+            if (c === 0) {
+              const rankLbl = document.createElement('span');
+              rankLbl.className = `absolute top-0.5 left-1 font-mono text-[10px] leading-none font-bold ${coordColor}`;
+              rankLbl.textContent = String(8 - rowIdx);
+              sq.appendChild(rankLbl);
+            }
+            if (r === 7) {
+              const fileLbl = document.createElement('span');
+              fileLbl.className = `absolute bottom-0.5 right-1 font-mono text-[10px] leading-none font-bold ${coordColor}`;
+              fileLbl.textContent = files[colIdx];
+              sq.appendChild(fileLbl);
+            }
+
+            const piece = boardState[rowIdx][colIdx];
+            if (piece) {
+              const wrap = document.createElement('span');
+              wrap.className = 'w-full h-full flex items-center justify-center';
+              wrap.innerHTML = renderPieceSvg(piece);
+              sq.appendChild(wrap);
+            }
+
+            sq.addEventListener('click', () => {
+              if (selected) {
+                if (selected.r !== rowIdx || selected.c !== colIdx) {
+                  boardState[rowIdx][colIdx] = boardState[selected.r][selected.c];
+                  boardState[selected.r][selected.c] = '';
+                }
+                selected = null;
+              } else if (boardState[rowIdx][colIdx]) {
+                selected = { r: rowIdx, c: colIdx };
+              }
+              renderBoard();
+            });
+
+            boardEl.appendChild(sq);
+          }
+        }
+      }
+
+      document.getElementById('flip-board-btn').addEventListener('click', () => {
+        flipped = !flipped;
+        renderBoard();
+      });
+
+      const tabs = document.querySelectorAll('.inspector-tab');
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          tabs.forEach(t => {
+            const isActive = t === tab;
+            t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            t.setAttribute('tabindex', isActive ? '0' : '-1');
+            t.classList.toggle('bg-light-surface-container-lowest', isActive);
+            t.classList.toggle('text-light-on-surface', isActive);
+            t.classList.toggle('text-light-on-surface-variant', !isActive);
+            const panel = document.getElementById(t.getAttribute('aria-controls'));
+            if (panel) panel.hidden = !isActive;
+          });
+        });
+      });
+
+      renderBoard();
+    })();
+  </script>
+
+
+</body></html>

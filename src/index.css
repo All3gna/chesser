@@ -1,0 +1,191 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-accent: #D97706;
+  --color-on-accent: #2A2A2A;
+  --color-success: #15803D;
+  --color-on-success: #FFFFFF;
+  --color-board-light: #EAEFF5;
+  --color-board-dark: #526A94;
+  --color-board-highlight: #FEF08A;
+
+  --color-light-primary: #0037B0;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #1D4ED8;
+  --color-light-on-primary-container: #CAD3FF;
+  --color-light-secondary: #904D00;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FE932C;
+  --color-light-on-secondary-container: #663500;
+  --color-light-tertiary: #7F2500;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #A73400;
+  --color-light-on-tertiary-container: #FFC9B7;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-background: #F7F9FC;
+  --color-light-on-background: #191C1E;
+  --color-light-surface: #F7F9FC;
+  --color-light-surface-dim: #D8DADD;
+  --color-light-surface-bright: #F7F9FC;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F2F4F7;
+  --color-light-surface-container: #ECEEF1;
+  --color-light-surface-container-high: #E6E8EB;
+  --color-light-surface-container-highest: #E0E3E6;
+  --color-light-on-surface: #191C1E;
+  --color-light-surface-variant: #E0E1F4;
+  --color-light-on-surface-variant: #434655;
+  --color-light-outline: #747686;
+  --color-light-outline-variant: #C4C5D7;
+  --color-light-inverse-surface: #2D3133;
+  --color-light-inverse-on-surface: #EFF1F4;
+  --color-light-inverse-primary: #B7C4FF;
+
+  --color-dark-primary: #B7C4FF;
+  --color-dark-on-primary: #002682;
+  --color-dark-primary-container: #1D4ED8;
+  --color-dark-on-primary-container: #CAD3FF;
+  --color-dark-secondary: #FFB77D;
+  --color-dark-on-secondary: #4D2600;
+  --color-dark-secondary-container: #D97707;
+  --color-dark-on-secondary-container: #3C1C00;
+  --color-dark-tertiary: #FFB59C;
+  --color-dark-on-tertiary: #5C1900;
+  --color-dark-tertiary-container: #A73400;
+  --color-dark-on-tertiary-container: #FFC9B7;
+  --color-dark-error: #FFB4AB;
+  --color-dark-on-error: #690005;
+  --color-dark-error-container: #93000A;
+  --color-dark-on-error-container: #FFDAD6;
+  --color-dark-background: #101416;
+  --color-dark-on-background: #E0E3E6;
+  --color-dark-surface: #101416;
+  --color-dark-surface-dim: #101416;
+  --color-dark-surface-bright: #363A3C;
+  --color-dark-surface-container-lowest: #0B0F11;
+  --color-dark-surface-container-low: #191C1E;
+  --color-dark-surface-container: #1D2022;
+  --color-dark-surface-container-high: #272A2D;
+  --color-dark-surface-container-highest: #323538;
+  --color-dark-on-surface: #E0E3E6;
+  --color-dark-surface-variant: #434655;
+  --color-dark-on-surface-variant: #C4C5D7;
+  --color-dark-outline: #8E90A0;
+  --color-dark-outline-variant: #434655;
+  --color-dark-inverse-surface: #E0E3E6;
+  --color-dark-inverse-on-surface: #2D3133;
+  --color-dark-inverse-primary: #2151DA;
+
+  --font-display: "Geist", sans-serif;
+  --font-headline: "Geist", sans-serif;
+  --font-title: "Geist", sans-serif;
+  --font-body: "Outfit", sans-serif;
+  --font-label: "Outfit", sans-serif;
+  --font-mono: "Geist Mono", monospace;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 24px;
+
+  --text-display-lg: 40px;
+  --text-display-lg--line-height: 48px;
+  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg--font-weight: 700;
+
+  --text-headline-lg: 36px;
+  --text-headline-lg--line-height: 44px;
+  --text-headline-lg--letter-spacing: -0.25px;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 32px;
+  --text-headline-md--letter-spacing: -0.2px;
+  --text-headline-md--font-weight: 600;
+
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 28px;
+  --text-title-lg--letter-spacing: 0px;
+  --text-title-lg--font-weight: 600;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.1px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.2px;
+  --text-label-md--font-weight: 600;
+
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 0.3px;
+  --text-label-sm--font-weight: 500;
+
+  --text-mono-lg: 22px;
+  --text-mono-lg--line-height: 28px;
+  --text-mono-lg--letter-spacing: -0.5px;
+  --text-mono-lg--font-weight: 700;
+
+  --text-mono-md: 13px;
+  --text-mono-md--line-height: 18px;
+  --text-mono-md--font-weight: 500;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.material-symbols-outlined.filled {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.chess-piece {
+  width: 78%;
+  height: 78%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.font-all3gna {
+  font-family: "Cinzel", Georgia, serif;
+  letter-spacing: 0.04em;
+  font-weight: 800;
+}
+
+.font-bauhaus {
+  font-family: "Baumans", "Staatliches", sans-serif;
+  letter-spacing: 0.03em;
+  font-weight: 400;
+}
+

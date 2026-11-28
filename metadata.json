@@ -1,0 +1,8 @@
+{
+  "name": "chessall3gna",
+  "description": "Live multiplayer chess arena, tactical puzzle trainer, GM bot sparring, and opening explorer powered by chessall3gna.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
